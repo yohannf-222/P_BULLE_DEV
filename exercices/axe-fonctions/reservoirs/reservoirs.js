@@ -3,10 +3,19 @@
 // TODO : importer calculateOutput depuis ../catalyseur/catalyseur.js
 
 /**
+ * @typedef {{name: string, capacity: number, level: number, history: number[]}} Reservoir
+ */
+
+/**
  * Crée un réservoir vide.
  */
 export function createReservoir(name, capacity) {
-  // TODO
+  return {
+    name: name,
+    capacity: capacity,
+    level: 0,
+    history: [],
+  };
 }
 
 /**
@@ -14,7 +23,13 @@ export function createReservoir(name, capacity) {
  * Le réservoir reçu est modifié.
  */
 export function fillReservoir(reservoir, amount) {
-  // TODO
+  let realAmount;
+  if (amount <= 0) throw new Error("Quantité invalide");
+
+  realAmount = Math.min(amount, reservoir.capacity - reservoir.level);
+  if (realAmount > 0) reservoir.history.push(realAmount);
+  reservoir.level += realAmount;
+  return realAmount;
 }
 
 /**
@@ -22,7 +37,13 @@ export function fillReservoir(reservoir, amount) {
  * Le réservoir reçu est modifié.
  */
 export function drainReservoir(reservoir, amount) {
-  // TODO
+  let realAmount;
+  if (amount <= 0) throw new Error("Quantité invalide");
+
+  realAmount = Math.max(amount, 0);
+  if (realAmount > 0) reservoir.history.push(-realAmount);
+  reservoir.level -= realAmount;
+  return realAmount;
 }
 
 /**

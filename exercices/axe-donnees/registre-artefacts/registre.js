@@ -33,7 +33,13 @@ export function parseEntry(line) {
  * Construit le registre à partir d'un texte de plusieurs lignes.
  */
 export function buildRegistry(text) {
-  // TODO
+  let array = text.split("\n");
+
+  for (let i = array.length - 1; i >= 0; i--) {
+    if (array[i] != "") array[i] = parseEntry(array[i]);
+    else array.splice(i, 1);
+  }
+  return array;
 }
 
 /**

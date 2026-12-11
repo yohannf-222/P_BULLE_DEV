@@ -46,7 +46,11 @@ export function buildRegistry(text) {
  * Sélectionne et trie les artefacts les plus puissants, sans modifier le registre.
  */
 export function strongestArtifacts(registry, minPower = 0) {
-  // TODO
+  let array = registry;
+  for (let i = array.length - 1; i >= 0; i--) {
+    if (array[i].power < minPower) array.splice(i, 1);
+  }
+  return array;
 }
 
 /**
